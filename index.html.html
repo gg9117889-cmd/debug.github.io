@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberNexus - Tecnología y Equipos de Cómputo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primario: '#7c3aed',       // Morado neón principal
+                        secundario: '#a78bfa',     // Morado claro
+                        acento: '#f43f5e',         // Rojo/rosa neón para resaltados
+                        oscuro: '#0f172a',         // Fondo principal muy oscuro
+                        medio: '#1e293b',          // Fondo de tarjetas
+                        claro: '#334155',          // Bordes y elementos
+                        texto: '#f8fafc',          // Texto principal
+                        textoSecundario: '#cbd5e1' // Texto secundario
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        gamer: ['Orbitron', 'Rajdhani', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon': '0 0 10px rgba(124, 58, 237, 0.5), 0 0 20px rgba(124, 58, 237, 0.3)',
+                        'neon-acento': '0 0 10px rgba(244, 63, 94, 0.5), 0 0 20px rgba(244, 63, 94, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .contenedor {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            .sombra-suave {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+            .sombra-hover {
+                transition: all 0.3s ease;
+            }
+            .sombra-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+            }
+            .activo {
+                background-color: #7c3aed !important;
+                color: white !important;
+                box-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
+            }
+            .texto-justificado {
+                text-align: justify;
+            }
+            .fondo-gamer {
+                background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            }
+            .tarjeta-gamer {
+                background-color: #1e293b;
+                border: 1px solid #334155;
+                transition: all 0.3s ease;
+            }
+            .tarjeta-gamer:hover {
+                border-color: #7c3aed;
+                box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+            }
+            .boton-neon {
+                transition: all 0.3s ease;
+            }
+            .boton-neon:hover {
+                box-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
+                transform: scale(1.03);
+            }
+            .input-gamer {
+                background-color: #1e293b;
+                border: 1px solid #334155;
+                color: #f8fafc;
+                transition: all 0.3s ease;
+            }
+            .input-gamer:focus {
+                border-color: #7c3aed;
+                box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+                outline: none;
+            }
+            .scroll-oculto::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    </style>
+    <!-- Fuente estilo Gamer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="fondo-gamer font-sans text-texto min-h-screen">
+
+    <!-- Barra de Navegación -->
+    <header class="sticky top-0 bg-oscuro/90 backdrop-blur-md shadow-lg z-50 transition-all duration-300 border-b border-claro/30" id="header">
+        <div class="contenedor px-4 py-4 flex flex-wrap items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center file:///C:/Users/gg911/OneDrive/Desktop/logo.jpg.jpeg">
+                <a href="#inicio" class="flex items-center">
+                    <img src="file:///C:/Users/gg911/OneDrive/Desktop/logo.jpg.jpeg" alt="Logo CyberNexus" class="h-16 w-auto mr-3 rounded-lg shadow-neon">
+                </a>
+                <div class="file:///C:/Users/gg911/OneDrive/Desktop/logo2.jpg.jpeg font-gamer font-bold text-2xl text-primario tracking-wider">CyberNexus</div>
+            </div>
+
+            <!-- Barra de búsqueda FUNCIONAL -->
+            <div class="hidden md:flex flex-1 max-w-lg mx-6 relative">
+                <input type="text" placeholder="🔍 Buscar productos, componentes, marcas..." id="buscador"
+                    class="w-full px-4 py-3 input-gamer rounded-l-lg">
+                <button class="bg-primario hover:bg-secundario text-white px--4 py-3 rounded-r-lg transition-colors boton-neon" onclick="filtrarProductos()">
+                    <i class="fa fa-search text-lg"></i>
+                </button>
+                <!-- Resultados de búsqueda -->
+                <div id="resultadosBusqueda" class="absolute top-full left-0 right-0 bg-medio border border-claro rounded-b-lg mt-1 shadow-xl max-h-[400px] overflow-y-auto scroll-oculto hidden z-50"></div>
+            </div>
+
+            <!-- Iconos de usuario FUNCIONALES -->
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-texto hover:text-primario transition-colors relative boton-neon p-2 rounded-full" onclick="abrirCuenta()">
+                    <i class="fa fa-user text-xl"></i>
+                    <span class="hidden md:inline ml-1 text-sm">Mi Cuenta</span>
+                </a>
+                <a href="#" class="text-texto hover:text-acento transition-colors relative boton-neon p-2 rounded-full" onclick="abrirFavoritos()">
+                    <i class="fa fa-heart text-xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-acento text-white text-xs w-5 h-5 flex items-center justify-center rounded-full hidden" id="contador-favoritos">0</span>
+                    <span class="hidden md:inline ml-1 text-sm">Favoritos</span>
+                </a>
+                <a href="#" class="text-texto hover:text-primario transition-colors relative boton-neon p-2 rounded-full" onclick="abrirCarrito()">
+                    <i class="fa fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-primario text-white text-xs w-5 h-5 flex items-center justify-center rounded-full shadow-neon" id="contador-carrito">0</span>
+                    <span class="hidden md:inline ml-1 text-sm">Carrito</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Menú principal -->
+        <nav class="border-t border-claro/50">
+            <div class="contenedor px-4">
+                <ul class="flex flex-wrap gap-6 py-3 text-sm font-medium font-gamer justify-center md:justify-start">
+                    <li><a href="#inicio" class="activo px-3 py-2 rounded-t-lg menu-link">INICIO</a></li>
+                    <li><a href="#quienes-somos" class="text-texto hover:text-primario transition-colors px-3 py-2 menu-link">¿QUIÉNES SOMOS?</a></li>
+                    <li><a href="#productos" class="text-texto hover:text-primario transition-colors px-3 py-2 menu-link">TIENDA</a></li>
+                    <li><a href="#que-ofrecemos" class="text-texto hover:text-primario transition-colors px-3 py-2 menu-link">SERVICIOS</a></li>
+                    <li><a href="#formulario" class="text-texto hover:text-primario transition-colors px-3 py-2 menu-link">COTIZACIÓN</a></li>
+                    <li><a href="#equipo" class="text-texto hover:text-primario transition-colors px-3 py-2 menu-link">EQUIPO</a></li>
+                    <li><a href="#normatividad" class="text-texto hover:text-primario transition-colors px-3 py-2 menu-link">NORMATIVIDAD</a></li>
+                    <li><a href="#contacto" class="text-texto hover:text-primario transition-colors px-3 py-2 menu-link">CONTACTO</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección Principal / Portada -->
+    <section id="inicio" class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-10"></div>
+        <div class="contenedor px-4 flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <div class="md:w-1/2 text-center md:text-left">
+                <h1 class="text-[clamp(2rem,6vw,3.8rem)] font-bold font-gamer mb-6 leading-tight">
+                    CYBER<span class="text-primario drop-shadow-[0_0_8px_rgba(124,58,237,0.7)]">NEXUS</span> <br>
+                    <span class="text-2xl md:text-3xl text-textoSecundario">Tecnología y Soluciones</span>
+                </h1>
+                <p class="text-textoSecundario mb-8 text-lg texto-justificado leading-relaxed">
+                    Venta, ensamblaje, mantenimiento y distribución de equipos de cómputo y tecnología de vanguardia. Calidad, garantía y servicio en un solo lugar diseñado para el rendimiento máximo.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="#productos" class="bg-primario hover:bg-secundario text-white font-semibold px-8 py-3 rounded-lg inline-block transition-all sombra-hover boton-neon text-lg">
+                        VER TIENDA
+                    </a>
+                    <a href="#que-ofrecemos" class="bg-medio hover:bg-claro text-white font-semibold px-8 py-3 rounded-lg inline-block transition-all border border-primario/50 hover:border-primario text-lg">
+                        NUESTROS SERVICIOS
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <a href="#productos" class="block relative group">
+                    <img src="file:///C:/Users/gg911/OneDrive/Desktop/logo2.jpg.jpeg" alt="Computadora Gamer de alto rendimiento" class="w-full rounded-xl shadow-2xl transition-all duration-500 group-hover:shadow-neon group-hover:scale-[1.02]">
+                    <div class="absolute inset-0 rounded-xl bg-primario/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ SECCIÓN NUEVA: TIENDA DE PRODUCTOS FUNCIONAL -->
+    <section id="productos" class="py-16 bg-oscuro/50">
+        <div class="contenedor px-4">
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold font-gamer text-center mb-4 text-texto">TIENDA <span class="text-primario">TECNOLÓGICA</span></h2>
+            <p class="text-center text-textoSecundario max-w-2xl mx-auto mb-12">Encuentra los mejores equipos, componentes y accesorios seleccionados para ofrecerte máximo rendimiento y calidad garantizada.</p>
+
+            <!-- Filtros -->
+            <div class="flex flex-wrap gap-3 mb-10 justify-center">
+                <button class="filtro-btn activo px-5 py-2 rounded-lg font-medium" data-filtro="todos">Todos</button>
+                <button class="filtro-btn bg-medio hover:bg-claro px-5 py-2 rounded-lg font-medium transition-colors" data-filtro="laptops">Laptops</button>
+                <button class="filtro-btn bg-medio hover:bg-claro px-5 py-2 rounded-lg font-medium transition-colors" data-filtro="pc">PC Escritorio</button>
+                <button class="filtro-btn bg-medio hover:bg-claro px-5 py-2 rounded-lg font-medium transition-colors" data-filtro="componentes">Componentes</button>
+                <button class="filtro-btn bg-medio hover:bg-claro px-5 py-2 rounded-lg font-medium transition-colors" data-filtro="accesorios">Accesorios</button>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8" id="grid-productos">
+                
+                <!-- Producto 1 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave grupo-producto" data-categoria="pc" data-nombre="pc gamer ryzen 7 rtx 4070">
+                    <button class="favorito-btn absolute top-3 right-3 z-10 bg-medio/80 hover:bg-acento w-9 h-9 rounded-full flex items-center justify-center transition-colors text-white" data-id="1">
+                        <i class="fa fa-heart-o"></i>
+                    </button>
+                    <a href="#" class="block producto-detalle" data-id="1">
+                        <div class="h-48 bg-oscuro/50 flex items-center justify-center p-4">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/equiposs.jpg.jpg" alt="PC Gamer Ryzen 7" class="h-full object-contain hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs text-primario font-semibold">PC ESCRITORIO</span>
+                            <h3 class="font-bold text-lg mt-1 mb-2 text-texto">PC Gamer Ryzen 7 | RTX 4070</h3>
+                            <p class="text-textoSecundario text-sm mb-3">32GB RAM | 1TB SSD | Enfriamiento Líquido</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xl text-white">$24,999</span>
+                                <button class="agregar-carrito bg-primario hover:bg-secundario px-3 py-1 rounded text-sm font-medium boton-neon" data-id="1" data-nombre="PC Gamer Ryzen 7" data-precio="24999">
+                                    Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave grupo-producto" data-categoria="laptops" data-nombre="laptop gaming asus rog">
+                    <button class="favorito-btn absolute top-3 right-3 z-10 bg-medio/80 hover:bg-acento w-9 h-9 rounded-full flex items-center justify-center transition-colors text-white" data-id="2">
+                        <i class="fa fa-heart-o"></i>
+                    </button>
+                    <a href="#" class="block producto-detalle" data-id="2">
+                        <div class="h-48 bg-oscuro/50 flex items-center justify-center p-4">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/ensambaje.jpg.webp" alt="Laptop ASUS ROG" class="h-full object-contain hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs text-primario font-semibold">LAPTOP</span>
+                            <h3 class="font-bold text-lg mt-1 mb-2 text-texto">Laptop ASUS ROG Strix</h3>
+                            <p class="text-textoSecundario text-sm mb-3">Intel i9 | RTX 4060 | 16GB RAM | 512GB SSD</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xl text-white">$19,499</span>
+                                <button class="agregar-carrito bg-primario hover:bg-secundario px-3 py-1 rounded text-sm font-medium boton-neon" data-id="2" data-nombre="Laptop ASUS ROG" data-precio="19499">
+                                    Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave grupo-producto" data-categoria="componentes" data-nombre="tarjeta grafica rtx 4080">
+                    <button class="favorito-btn absolute top-3 right-3 z-10 bg-medio/80 hover:bg-acento w-9 h-9 rounded-full flex items-center justify-center transition-colors text-white" data-id="3">
+                        <i class="fa fa-heart-o"></i>
+                    </button>
+                    <a href="#" class="block producto-detalle" data-id="3">
+                        <div class="h-48 bg-oscuro/50 flex items-center justify-center p-4">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/mantenimiento.webp" alt="RTX 4080" class="h-full object-contain hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs text-primario font-semibold">COMPONENTE</span>
+                            <h3 class="font-bold text-lg mt-1 mb-2 text-texto">Tarjeta Gráfica RTX 4080 16GB</h3>
+                            <p class="text-textoSecundario text-sm mb-3">GDDR6X | Ray Tracing | DLSS 3.0</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xl text-white">$12,899</span>
+                                <button class="agregar-carrito bg-primario hover:bg-secundario px-3 py-1 rounded text-sm font-medium boton-neon" data-id="3" data-nombre="RTX 4080 16GB" data-precio="12899">
+                                    Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave grupo-producto" data-categoria="accesorios" data-nombre="teclado mecanico rgb">
+                    <button class="favorito-btn absolute top-3 right-3 z-10 bg-medio/80 hover:bg-acento w-9 h-9 rounded-full flex items-center justify-center transition-colors text-white" data-id="4">
+                        <i class="fa fa-heart-o"></i>
+                    </button>
+                    <a href="#" class="block producto-detalle" data-id="4">
+                        <div class="h-48 bg-oscuro/50 flex items-center justify-center p-4">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/distribucion" alt="Teclado Mecánico RGB" class="h-full object-contain hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs text-primario font-semibold">ACCESORIO</span>
+                            <h3 class="font-bold text-lg mt-1 mb-2 text-texto">Teclado Mecánico RGB Pro</h3>
+                            <p class="text-textoSecundario text-sm mb-3">Switches Azules | Retroiluminación RGB | Aluminio</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xl text-white">$1,299</span>
+                                <button class="agregar-carrito bg-primario hover:bg-secundario px-3 py-1 rounded text-sm font-medium boton-neon" data-id="4" data-nombre="Teclado Mecánico RGB" data-precio="1299">
+                                    Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ SECCIÓN OBLIGATORIA: ¿QUIÉNES SOMOS? -->
+    <section id="quienes-somos" class="py-16 bg-transparent">
+        <div class="contenedor px-4">
+            <h2 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold font-gamer text-center mb-12 text-texto">¿QUIÉNES <span class="text-primario">SOMOS</span>?</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Misión -->
+                <div class="tarjeta-gamer p-6 rounded-xl sombra-suave border border-primario/20">
+                    <h3 class="text-2xl font-bold text-primario mb-4 flex items-center font-gamer">
+                        <i class="fa fa-bullseye mr-3"></i> Misión
+                    </h3>
+                    <p class="text-textoSecundario texto-justificado leading-relaxed">
+                        En CyberNexus optimizamos y protegemos la infraestructura tecnológica de nuestros clientes a través de soluciones eficientes en redes y mantenimiento, garantizando continuidad, seguridad y alto desempeño. Proporcionamos soluciones integrales en redes y mantenimiento de equipos de cómputo, asegurando la estabilidad, seguridad y rendimiento de los sistemas de nuestros clientes, mediante un servicio técnico confiable, rápido y especializado. 
+                    </p>
+                </div>
+
+                <!-- Visión -->
+                <div class="tarjeta-gamer p-6 rounded-xl sombra-suave border border-primario/20">
+                    <h3 class="text-2xl font-bold text-primario mb-4 flex items-center font-gamer">
+                        <i class="fa fa-eye mr-3"></i> Visión
+                    </h3>
+                    <p class="text-textoSecundario texto-justificado leading-relaxed">
+                        Posicionar a CyberNexus como una empresa líder en tecnología, reconocida por su rapidez, innovación y soluciones personalizadas que impulsen el crecimiento de nuestros clientes. Ser una empresa referente en servicios tecnológicos, destacando por nuestra capacidad de innovación, calidad en el servicio y compromiso con la mejora continua, convirtiéndonos en el aliado estratégico de nuestros clientes. 
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Política de Calidad -->
+                <div class="tarjeta-gamer p-6 rounded-xl sombra-suave border border-primario/20">
+                    <h3 class="text-2xl font-bold text-primario mb-4 flex items-center font-gamer">
+                        <i class="fa fa-book mr-3"></i> Política
+                    </h3>
+                    <p class="text-textoSecundario texto-justificado leading-relaxed">
+                        En CyberNexus nos comprometemos a cumplir con los estándares más altos de calidad en todos nuestros procesos y servicios. Garantizamos la satisfacción total del cliente, mejorando continuamente nuestros productos, atención y tiempos de entrega, respetando siempre los valores éticos y legales.
+                    </p>
+                </div>
+
+                <!-- Valores -->
+                <div class="tarjeta-gamer p-6 rounded-xl sombra-suave border border-primario/20">
+                    <h3 class="text-2xl font-bold text-primario mb-4 flex items-center font-gamer">
+                        <i class="fa fa-diamond mr-3"></i> Valores
+                    </h3>
+                    <ul class="text-textoSecundario space-y-2 pl-2">
+                        <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Innovación:</strong> Buscar siempre nuevas tecnologías y mejores soluciones para redes y sistemas.</span></li>
+                        <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Seguridad:</strong>  Proteger la información y la infraestructura de los clientes como prioridad.</span></li>
+                        <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Responsabilidad:</strong>  Cumplir con los proyectos y mantener un servicio confiable.</span></li>
+                        <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Compromiso con el cliente:</strong>  Entender las necesidades de cada empresa y ofrecer soluciones reales.</span></li>
+                        <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Ética profesional:</strong>  Manejar información y servicios con honestidad y transparencia</span></li>
+                        <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Calidad:</strong> Mantener altos estándares en instalación, soporte y mantenimiento de redes.</span></li>
+					    <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Adaptabilidad:</strong>Ajustarse rápidamente a cambios tecnológicos y necesidades del mercado.</span></li>
+					    <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Aprendizaje continuo:</strong> Capacitarse constantemente en redes, ciberseguridad y nuevas herramientas.</span></li>
+					    <li class="flex items-start"><i class="fa fa-check text-primario mt-1 mr-2"></i><span><strong class="text-white">Eficiencia:</strong> Optimizar recursos y tiempos para ofrecer un mejor rendimiento en los servicios.</span></li>
+					</ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ SECCIÓN OBLIGATORIA: ¿QUÉ OFRECEMOS? -->
+    <section id="que-ofrecemos" class="py-16 bg-medio/30">
+        <div class="contenedor px-4">
+            <h2 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold font-gamer text-center mb-12 text-texto">¿QUÉ <span class="text-primario">OFRECEMOS</span>?</h2>
+
+            <p class="text-textoSecundario texto-justificado max-w-3xl mx-auto mb-10 text-lg text-center">
+                En CyberNexus contamos con una amplia gama de servicios y productos diseñados para cubrir todas tus necesidades tecnológicas, desde el equipo básico hasta soluciones profesionales de alto rendimiento.
+            </p>
+
+            <!-- Servicios con fotos y videos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <!-- Servicio 1 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave sombra-hover">
+                    <a href="#productos" class="block">
+                        <div class="h-48 bg-oscuro/50 flex items-center justify-center p-4">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/equiposs.jpg.jpg" alt="Venta de Equipos" class="h-full object-contain">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-xl mb-2 text-primario font-gamer">Venta de Equipos</h3>
+                            <p class="text-textoSecundario texto-justificado">
+                                Equipos nuevos y seminuevos de las mejores marcas. Laptops, computadoras de escritorio, impresoras y accesorios con garantía oficial.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave sombra-hover">
+                    <a href="#productos" class="block">
+                        <div class="h-48 bg-oscuro/50 flex items-center justify-center p-4">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/ensambaje.jpg.webp" alt="Ensamblaje Personalizado" class="h-full object-contain">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-xl mb-2 text-primario font-gamer">Ensamblaje a Medida</h3>
+                            <p class="text-textoSecundario texto-justificado">
+                                Armamos tu PC según tus necesidades y presupuesto: para oficina, diseño gráfico, programación o videojuegos de última generación.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave sombra-hover">
+                    <a href="#productos" class="block">
+                        <div class="h-48 bg-oscuro/50 flex items-center justify-center p-4">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/mantenimiento.webp" alt="Mantenimiento y Reparación" class="h-full object-contain">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-xl mb-2 text-primario font-gamer">Mantenimiento</h3>
+                            <p class="text-textoSecundario texto-justificado">
+                                Servicio técnico especializado: limpieza interna, cambio de piezas, eliminación de virus, optimización de sistema y reparación de fallas.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave sombra-hover">
+                    <a href="#productos" class="block">
+                        <div class="h-48 bg-oscuro/50 flex items-center justify-center p-4">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/distribucion" alt="Distribución de Tecnología" class="h-full object-contain">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-xl mb-2 text-primario font-gamer">Distribución</h3>
+                            <p class="text-textoSecundario texto-justificado">
+                                Suministro de componentes, refacciones y tecnología para empresas, instituciones y revendedores. Entregas rápidas y seguras.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Video explicativo -->
+            <div class="max-w-3xl mx-auto tarjeta-gamer p-6 rounded-xl sombra-suave border border-primario/20">
+                <h3 class="text-xl font-bold text-center mb-4 text-texto font-gamer">Conoce más sobre nuestros servicios</h3>
+                <div class="aspect-w-16 aspect-h-9 bg-oscuro/70 rounded-lg flex items-center justify-center overflow-hidden">
+                    <div class="text-center p-10">
+                        <a href="file:///C:/Users/gg911/OneDrive/Desktop/video.jpg.mp4" target="_blank" class="block group">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/video.jpg.mp4" alt="Reproducir video" class="w-20 h-20 mx-auto mb-4 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all">
+                        </a>
+                        <p class="text-textoSecundario">[Video explicativo de procesos y servicios]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ SECCIÓN OBLIGATORIA: FORMULARIO DE COTIZACIÓN Y WHATSAPP -->
+    <section id="formulario" class="py-16 bg-transparent">
+        <div class="contenedor px-4">
+            <h2 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold font-gamer text-center mb-12 text-texto">COTIZACIÓN DE <span class="text-primario">SERVICIOS</span></h2>
+            
+            <div class="max-w-4xl mx-auto tarjeta-gamer rounded-2xl sombra-suave p-8 border border-primario/20">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6" id="formulario-cotizacion" onsubmit="return enviarCotizacion()">
+                    <div>
+                        <label class="block text-texto font-medium mb-2">Nombre completo *</label>
+                        <input type="text" id="nombre-cotizacion" class="w-full px-4 py-3 input-gamer rounded-lg" required>
+                    </div>
+                    <div>
+                        <label class="block text-texto font-medium mb-2">Correo electrónico *</label>
+                        <input type="email" id="correo-cotizacion" class="w-full px-4 py-3 input-gamer rounded-lg" required>
+                    </div>
+                    <div>
+                        <label class="block text-texto font-medium mb-2">Enlace Facebook *</label>
+                        <input type="url" id="facebook-cotizacion" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="https://facebook.com/..." required>
+                    </div>
+                    <div>
+                        <label class="block text-texto font-medium mb-2">Tipo de servicio *</label>
+                        <select id="servicio-cotizacion" class="w-full px-4 py-3 input-gamer rounded-lg">
+                            <option>Venta de equipos</option>
+                            <option>Ensamblaje personalizado</option>
+                            <option>Mantenimiento y reparación</option>
+                            <option>Distribución / Mayoristas</option>
+                            <option>Asesoría técnica</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-texto font-medium mb-2">Descripción detallada *</label>
+                        <textarea id="detalle-cotizacion" rows="5" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="Especificaciones, presupuesto, cantidad..." required></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full bg-primario hover:bg-secundario text-white font-medium py-3 px-6 rounded-lg transition-colors text-lg boton-neon shadow-neon">
+                            📨 ENVIAR SOLICITUD
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-10 text-center bg-green-900/20 p-6 rounded-xl border-2 border-green-500/30">
+                    <h3 class="text-xl font-bold text-green-400 mb-3 font-gamer">¿Prefieres contacto directo?</h3>
+                    <p class="text-textoSecundario mb-4">Respuesta inmediata Lunes a Viernes 9:00 - 18:00 hrs</p>
+                    <a href="https://www.facebook.com/share/1DmBzoMgjU/" target="_blank" class="inline-flex items-center gap-2 bg-blue-600/80 hover:bg-blue-600 text-white font-medium py-3 px-8 rounded-lg transition-colors sombra-hover boton-neon">
+                        <img src="file:///C:/Users/gg911/Downloads/paginass/facebook.webp" alt="Facebook" class="w-6 h-6 rounded-full">
+                        IR A FACEBOOK
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ SECCIÓN OBLIGATORIA: NUESTRO EQUIPO -->
+    <section id="equipo" class="py-16 bg-medio/30">
+        <div class="contenedor px-4">
+            <h2 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold font-gamer text-center mb-12 text-texto">NUESTRO <span class="text-primario">EQUIPO</span></h2>
+            <p class="text-center text-textoSecundario max-w-2xl mx-auto mb-10">
+                Profesionales comprometidos, capacitados y listos para brindarte la mejor atención y soluciones técnicas.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Tarjeta Miembro 1 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave sombra-hover text-center">
+                    <a href="#luis" class="block">
+                        <div class="h-64 bg-oscuro/50 overflow-hidden">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/luis.jpg.jpeg" alt="Luis Gutierrez" class="w-full h-full object-cover object-top hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-xl text-primario mb-1 font-gamer">G. Luis Abraham</h3>
+                            <p class="text-textoSecundario text-sm">Especialista en soporte técnico y administración de redes.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Tarjeta Miembro 2 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave sombra-hover text-center">
+                    <a href="#yenifer" class="block">
+                        <div class="h-64 bg-oscuro/50 overflow-hidden">
+                            <img src="file:///C:/Users/gg911/Downloads/paginass/Yenifer.jpg" alt="Yenifer Morales" class="w-full h-full object-cover object-top hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-xl text-primario mb-1 font-gamer">Morales R. Yenifer A.</h3>
+                            <p class="text-textoSecundario text-sm">Encargada de supervisión de sistemas y atención tecnológica.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Tarjeta Miembro 3 -->
+                <div class="tarjeta-gamer rounded-xl overflow-hidden sombra-suave sombra-hover text-center">
+                    <a href="#jaqueline" class="block">
+                        <div class="h-64 bg-oscuro/50 overflow-hidden">
+                            <img src="file:///C:/Users/gg911/OneDrive/Desktop/jaqueline.jpg" alt="Jaqueline Manzanares" class="w-full h-full object-cover object-top hover:scale-105 transition-transform">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-xl text-primario mb-1 font-gamer">Manzanares M. Jaqueline</h3>
+                            <p class="text-textoSecundario text-sm">Responsable de mantenimiento, conectividad y soluciones de red.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ SECCIÓN OBLIGATORIA: NORMATIVIDAD Y DOCUMENTOS PDF -->
+    <section id="normatividad" class="py-16 bg-transparent">
+        <div class="contenedor px-4">
+            <h2 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold font-gamer text-center mb-12 text-texto">NORMATIVIDAD</h2>
+            <p class="text-center text-textoSecundario max-w-2xl mx-auto mb-10">
+                Documentos oficiales, políticas y reglamentos que rigen el funcionamiento de nuestra empresa.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Documento 1 -->
+                <div class="tarjeta-gamer rounded-xl p-6 sombra-suave text-center sombra-hover border border-primario/20">
+                    <a href="documentos/politicas.pdf" target="_blank" class="block">
+                        <img src="https://i.imgur.com/pdf-icon.png" alt="Icono PDF" class="w-20 h-20 mx-auto mb-4 drop-shadow-[0_0_4px_rgba(255,255,255,0.2)]">
+                    </a>
+                    <h3 class="font-bold text-lg text-texto mb-2 font-gamer">Proyecto PEC</h3>
+                    <p class="text-textoSecundario text-sm mb-4">Aplicación de la normatividad informática vigente</p>
+                    <div class="flex flex-col gap-2">
+                        <a href="file:///C:/Users/gg911/Downloads/paginass/Aplicacioon%20de%20la%20Normatividad%20Informatica.pdf" target="_blank" class="text-primario font-medium hover:text-secundario transition-colors">👁️ VER DOCUMENTO</a>
+                        <a href="file:///C:/Users/gg911/Downloads/paginass/Aplicacioon%20de%20la%20Normatividad%20Informatica.pdf" download class="bg-primario hover:bg-secundario text-white py-2 px-4 rounded-lg transition-colors boton-neon">⬇️ DESCARGAR PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section id="contacto" class="py-16 bg-medio/30">
+        <div class="contenedor px-4">
+            <h2 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold font-gamer text-center mb-10 text-texto">CONTÁCTANOS</h2>
+            
+            <div class="max-w-4xl mx-auto tarjeta-gamer rounded-2xl sombra-suave p-8 border border-primario/20">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6" id="formulario-contacto" onsubmit="return enviarFormulario()">
+                    <div>
+                        <label class="block text-texto font-medium mb-2">Nombre completo</label>
+                        <input type="text" id="nombre" class="w-full px-4 py-3 input-gamer rounded-lg" required>
+                    </div>
+                    <div>
+                        <label class="block text-texto font-medium mb-2">Correo electrónico</label>
+                        <input type="email" id="correo" class="w-full px-4 py-3 input-gamer rounded-lg" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-texto font-medium mb-2">Tipo de servicio</label>
+                        <select id="servicio" class="w-full px-4 py-3 input-gamer rounded-lg">
+                            <option>Ventas de equipos</option>
+                            <option>Ensamblaje personalizado</option>
+                            <option>Mantenimiento y reparación</option>
+                            <option>Asesoría técnica</option>
+                            <option>Otra consulta</option>
+                        </select>
+                    </div>
+					<div class="md:col-span-2">
+                        <label class="block text-texto font-medium mb-2">Mensaje o detalles de tu solicitud</label>
+                        <textarea id="mensaje" rows="5" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="Cuéntanos qué necesitas..." required></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full bg-primario hover:bg-secundario text-white font-medium py-3 px-6 rounded-lg transition-colors text-lg boton-neon shadow-neon">
+                            ENVIAR CONSULTA
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-8 text-center">
+                    <p class="text-textoSecundario mb-4">También puedes escribirnos directamente</p>
+                    <a href="https://www.facebook.com/share/1NiSz9kVkS/" target="_blank" class="inline-flex items-center gap-2 bg-blue-600/80 hover:bg-blue-600 text-white font-medium py-3 px-8 rounded-lg transition-colors sombra-hover boton-neon">
+                        <img src="file:///C:/Users/gg911/Downloads/paginass/facebook.webp" alt="Facebook" class="w-6 h-6 rounded-full">
+                        IR A FACEBOOK
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALES: Carrito, Cuenta, Favoritos, Detalle Producto -->
+    <!-- Modal Carrito -->
+    <div id="modal-carrito" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden justify-end">
+        <div class="w-full md:w-[400px] h-full bg-medio shadow-2xl p-6 flex flex-col transform transition-transform">
+            <div class="flex justify-between items-center border-b border-claro pb-4 mb-4">
+                <h3 class="text-xl font-bold font-gamer text-primario"><i class="fa fa-shopping-cart mr-2"></i> TU CARRITO</h3>
+                <button onclick="cerrarModal('carrito')" class="text-textoSecundario hover:text-white text-xl">&times;</button>
+            </div>
+            <div id="lista-carrito" class="flex-grow overflow-y-auto mb-4 space-y-3">
+                <p class
+				                <p class="text-textoSecundario text-center py-8">Tu carrito está vacío</p>
+            </div>
+            <div class="border-t border-claro pt-4 mt-auto">
+                <div class="flex justify-between items-center text-lg font-semibold mb-4">
+                    <span>Total:</span>
+                    <span id="total-carrito" class="text-primario">$0.00</span>
+                </div>
+                <button class="w-full bg-primario hover:bg-secundario text-white py-3 rounded-lg font-medium transition-all boton-neon shadow-neon">
+                    PROCEDER AL PAGO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Mi Cuenta -->
+    <div id="modal-cuenta" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center">
+        <div class="w-full max-w-md bg-medio rounded-xl shadow-2xl p-6 border border-primario/20 transform transition-all">
+            <div class="flex justify-between items-center border-b border-claro pb-4 mb-4">
+                <h3 class="text-xl font-bold font-gamer text-primario"><i class="fa fa-user mr-2"></i> MI CUENTA</h3>
+                <button onclick="cerrarModal('cuenta')" class="text-textoSecundario hover:text-white text-xl">&times;</button>
+            </div>
+
+            <div class="tabs mb-6">
+                <div class="flex border-b border-claro mb-4">
+                    <button class="tab-btn-cuenta activo px-4 py-2 font-medium" data-tab="login">Iniciar Sesión</button>
+                    <button class="tab-btn-cuenta px-4 py-2 font-medium text-textoSecundario hover:text-texto" data-tab="registro">Registrarse</button>
+                </div>
+
+                <!-- Formulario Inicio de Sesión -->
+                <div id="form-login" class="contenido-cuenta">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-texto font-medium mb-2">Correo Electrónico</label>
+                            <input type="email" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="tucorreo@ejemplo.com">
+                        </div>
+                        <div>
+                            <label class="block text-texto font-medium mb-2">Contraseña</label>
+                            <input type="password" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="••••••••">
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <label class="flex items-center gap-2 text-textoSecundario">
+                                <input type="checkbox" class="accent-primario"> Recordarme
+                            </label>
+                            <a href="#" class="text-primario hover:text-secundario">¿Olvidaste tu contraseña?</a>
+                        </div>
+                        <button class="w-full bg-primario hover:bg-secundario text-white py-3 rounded-lg font-medium transition-all boton-neon shadow-neon">
+                            INICIAR SESIÓN
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulario Registro -->
+                <div id="form-registro" class="contenido-cuenta hidden">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-texto font-medium mb-2">Nombre Completo</label>
+                            <input type="text" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="Tu nombre y apellido">
+                        </div>
+                        <div>
+                            <label class="block text-texto font-medium mb-2">Correo Electrónico</label>
+                            <input type="email" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="tucorreo@ejemplo.com">
+                        </div>
+                        <div>
+                            <label class="block text-texto font-medium mb-2">Contraseña</label>
+                            <input type="password" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="Mínimo 8 caracteres">
+                        </div>
+                        <div>
+                            <label class="block text-texto font-medium mb-2">Confirmar Contraseña</label>
+                            <input type="password" class="w-full px-4 py-3 input-gamer rounded-lg" placeholder="Repite tu contraseña">
+                        </div>
+                        <button class="w-full bg-primario hover:bg-secundario text-white py-3 rounded-lg font-medium transition-all boton-neon shadow-neon">
+                            CREAR CUENTA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Favoritos -->
+    <div id="modal-favoritos" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden justify-end">
+        <div class="w-full md:w-[400px] h-full bg-medio shadow-2xl p-6 flex flex-col transform transition-transform">
+            <div class="flex justify-between items-center border-b border-claro pb-4 mb-4">
+                <h3 class="text-xl font-bold font-gamer text-acento"><i class="fa fa-heart mr-2"></i> MIS FAVORITOS</h3>
+                <button onclick="cerrarModal('favoritos')" class="text-textoSecundario hover:text-white text-xl">&times;</button>
+            </div>
+            <div id="lista-favoritos" class="flex-grow overflow-y-auto mb-4 space-y-3">
+                <p class="text-textoSecundario text-center py-8">No tienes productos guardados</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle Producto -->
+    <div id="modal-detalle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="w-full max-w-4xl bg-medio rounded-xl shadow-2xl overflow-hidden border border-primario/20">
+            <div class="flex justify-between items-center p-4 border-b border-claro">
+                <h3 id="titulo-detalle" class="text-xl font-bold font-gamer text-texto"></h3>
+                <button onclick="cerrarModal('detalle')" class="text-textoSecundario hover:text-white text-xl">&times;</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+                <div class="bg-oscuro/50 rounded-lg p-4 flex items-center justify-center">
+                    <img id="imagen-detalle" src="" alt="Detalle producto" class="max-w-full h-auto max-h-[300px] object-contain">
+                </div>
+                <div>
+                    <span id="categoria-detalle" class="text-sm text-primario font-semibold"></span>
+                    <p id="descripcion-detalle" class="text-textoSecundario my-4"></p>
+                    <div class="text-2xl font-bold text-white mb-6" id="precio-detalle"></div>
+                    <div class="flex flex-wrap gap-3">
+                        <button id="btn-agregar-detalle" class="bg-primario hover:bg-secundario text-white px-6 py-3 rounded-lg font-medium transition-all boton-neon shadow-neon">
+                            Agregar al Carrito
+                        </button>
+                        <button id="btn-favorito-detalle" class="bg-acento/20 hover:bg-acento/40 text-acento px-4 py-3 rounded-lg font-medium transition-colors border border-acento/30">
+                            <i class="fa fa-heart-o mr-2"></i> Agregar a Favoritos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/525512345678" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-600 hover:bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
+        <i class="fa fa-whatsapp text-2xl"></i>
+    </a>
+<!-- Pie de Página -->
+    <footer class="bg-oscuro text-white py-12">
+        <div class="contenedor px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+                <!-- Sobre la empresa -->
+                <div>
+                    <!-- ✅ IMAGEN DENTRO DE <a> -->
+                    <a href="#inicio">
+                        <img src="file:///C:/Users/gg911/OneDrive/Desktop/logo.jpg.jpeg" alt="Logo CyberNexus" class="h-12 w-auto mb-4">
+                    </a>
+                    <p class="text-gray-300 mb-4 texto-justificado">
+                        Empresa dedicada a la venta, ensamblaje, mantenimiento y distribución de equipos de cómputo y tecnología, ofreciendo soluciones integrales con la mejor calidad y servicio al cliente.
+                    </p>
+                </div>
+  <!-- Enlaces rápidos -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-secundario">ENLACES</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-300 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#quienes-somos" class="text-gray-300 hover:text-white transition-colors">¿Quiénes somos?</a></li>
+                        <li><a href="#que-ofrecemos" class="text-gray-300 hover:text-white transition-colors">¿Qué ofrecemos?</a></li>
+                        <li><a href="#formulario" class="text-gray-300 hover:text-white transition-colors">Cotización</a></li>
+                        <li><a href="#equipo" class="text-gray-300 hover:text-white transition-colors">Nuestro equipo</a></li>
+                        <li><a href="#normatividad" class="text-gray-300 hover:text-white transition-colors">Normatividad</a></li>
+                        <li><a href="#contacto" class="text-gray-300 hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Información -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-secundario">INFORMACIÓN</h4>
+                    <ul class="space-y-2">
+                        <li><a href="file:///C:/Users/gg911/Downloads/paginass/pol%C3%ADtica%20de%20calidad.pdf" target="_blank" class="text-gray-300 hover:text-white transition-colors">Políticas de calidad</a></li>
+                        <li><a href="file:///C:/Users/gg911/Downloads/paginass/Infraestructura%20(1).pdf" target="_blank" class="text-gray-300 hover:text-white transition-colors">Infraestructura</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Preguntas frecuentes</a></li>
+                    </ul>
+                </div>
+          
+
+                <!-- Redes sociales y QR -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-secundario">SÍGUENOS</h4>
+                    <div class="flex gap-4 mb-6">
+                        <!-- ✅ IMAGEN DENTRO DE <a> -->
+                        <a href="https://www.facebook.com/share/1DmBzoMgjU/" target="_blank">
+                            <img src="file:///C:/Users/gg911/Downloads/paginass/facebook.webp" alt="Facebook" class="w-15 h-15 rounded-full bg-gray-700 p-1 hover:bg-primario transition-colors">
+                        </a>
+                        <!-- ✅ IMAGEN DENTRO DE <a> -->
+                        <a href="https://www.instagram.com/cybernexus10?igsh=bDFlMHp6cWtrYTVu" target="_blank">
+                            <img src="file:///C:/Users/gg911/Downloads/paginass/instagram.webp" alt="Instagram" class="w-15 h-15 rounded-full bg-gray-700 p-1 hover:bg-primario transition-colors">
+                        </a>
+                    <a href="https://www.tiktok.com/@cybernexus36?_r=1&_t=ZS-96Z25Tw2N67" target="_blank">
+    <img src="file:///C:/Users/gg911/OneDrive/Desktop/tiktok.webp" alt="TikTok" class="w-15 h-15 rounded-full bg-gray-700 p-1 hover:bg-primario transition-colors">
+</a>
+
+                    <!-- ✅ CÓDIGO QR DENTRO DE <a> -->
+                    <div class="mt-4 bg-gray-700 p-4 rounded-xl text-center">
+                        <p class="text-sm text-white mb-2">Escanea para visitar nuestro sitio</p>
+                        <!-- ✅ IMAGEN DENTRO DE <a> -->
+                        <a href="https://tupagina.com/cybernexus" target="_blank">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://tupagina.com/cybernexus" 
+                                 alt="Código QR CyberNexus" class="mx-auto w-24 h-24 rounded-lg">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 CyberNexus. Todos los derechos reservados.</p>
+  
+  
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT COMPLETO Y FUNCIONAL -->
+    <script>
+        // Variables globales
+        let carrito = [];
+        let favoritos = [];
+        let productos = [
+            {
+                id: 1,
+                nombre: "PC Gamer Ryzen 7 | RTX 4070",
+                categoria: "pc",
+                precio: 24999,
+                descripcion: "Equipo de alto rendimiento diseñado para juegos en 4K, edición de video y diseño profesional. Incluye 32GB RAM DDR5, disco de 1TB SSD, enfriamiento líquido y tarjeta gráfica NVIDIA RTX 4070.",
+                imagen: "file:///C:/Users/gg911/OneDrive/Desktop/equiposs.jpg.jpg"
+            },
+            {
+                id: 2,
+                nombre: "Laptop ASUS ROG Strix",
+                categoria: "laptops",
+                precio: 19499,
+                descripcion: "Laptop gaming con procesador Intel Core i9 de 14ª generación, pantalla de 15.6\" Full HD 144Hz, 16GB RAM, almacenamiento de 512GB SSD y tarjeta gráfica RTX 4060.",
+                imagen: "file:///C:/Users/gg911/OneDrive/Desktop/ensambaje.jpg.webp"
+            },
+            {
+                id: 3,
+                nombre: "Tarjeta Gráfica RTX 4080 16GB",
+                categoria: "componentes",
+                precio: 12899,
+                descripcion: "Tarjeta de video de gama alta con arquitectura Ada Lovelace, 16GB de memoria GDDR6X, trazado de rayos en tiempo real y tecnología DLSS 3 para rendimiento ultra.",
+                imagen: "file:///C:/Users/gg911/OneDrive/Desktop/mantenimiento.webp"
+            },
+            {
+                id: 4,
+                nombre: "Teclado Mecánico RGB Pro",
+                categoria: "accesorios",
+                precio: 1299,
+                descripcion: "Teclado mecánico profesional con switches azules para respuesta táctil, retroiluminación RGB personalizable, estructura de aluminio y teclas antighosting.",
+                imagen: "file:///C:/Users/gg911/OneDrive/Desktop/distribucion"
+            }
+        ];
+
+        // Inicialización cuando carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filtros de categorías
+            const filtros = document.querySelectorAll('.filtro-btn');
+            filtros.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filtros.forEach(b => b.classList.remove('activo', 'bg-primario', 'text-white'));
+                    filtros.forEach(b => b.classList.add('bg-medio', 'hover:bg-claro'));
+                    this.classList.remove('bg-medio', 'hover:bg-claro');
+                    this.classList.add('activo', 'bg-primario', 'text-white');
+                    filtrarPorCategoria(this.dataset.filtro);
+                });
+            });
+
+            // Búsqueda en tiempo real
+            const buscador = document.getElementById('buscador');
+            buscador.addEventListener('input', function() {
+                if(this.value.trim() === '') {
+                    document.getElementById('resultadosBusqueda').classList.add('hidden');
+                    restaurarProductos();
+                } else {
+                    filtrarProductos();
+                }
+            });
+
+            // Tabs de cuenta
+            const tabsCuenta = document.querySelectorAll('.tab-btn-cuenta');
+            tabsCuenta.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabsCuenta.forEach(t => t.classList.remove('activo', 'text-texto', 'border-b-2', 'border-primario'));
+                    tabsCuenta.forEach(t => t.classList.add('text-textoSecundario'));
+                    this.classList.remove('text-textoSecundario');
+                    this.classList.add('activo', 'text-texto', 'border-b-2', 'border-primario');
+                    
+                    document.querySelectorAll('.contenido-cuenta').forEach(c => c.classList.add('hidden'));
+                    document.getElementById('form-' + this.dataset.tab).classList.remove('hidden');
+                });
+            });
+
+            // Cargar eventos de botones dinámicos
+            cargarEventosProductos();
+        });
+
+        // Funciones de modales
+        function abrirCarrito() {
+            actualizarVistaCarrito();
+            document.getElementById('modal-carrito').classList.remove('hidden');
+            document.getElementById('modal-carrito').classList.add('flex');
+        }
+
+        function abrirCuenta() {
+            document.getElementById('modal-cuenta').classList.remove('hidden');
+            document.getElementById('modal-cuenta').classList.add('flex');
+        }
+
+        function abrirFavoritos() {
+            actualizarVistaFavoritos();
+            document.getElementById('modal-favoritos').classList.remove('hidden');
+            document.getElementById('modal-favoritos').classList.add('flex');
+        }
+
+        function abrirDetalle(id) {
+            const prod = productos.find(p => p.id == id);
+            if(prod) {
+                document.getElementById('titulo-detalle').textContent = prod.nombre;
+                document.getElementById('categoria-detalle').textContent = prod.categoria.toUpperCase();
+                document.getElementById('descripcion-detalle').textContent = prod.descripcion;
+                document.getElementById('precio-detalle').textContent = '$' + prod.precio.toLocaleString('es-MX');
+                document.getElementById('imagen-detalle').src = prod.imagen;
+                
+                // Asignar ID a botones
+                document.getElementById('btn-agregar-detalle').dataset.id = prod.id;
+                document.getElementById('btn-favorito-detalle').dataset.id = prod.id;
+                
+                document.getElementById('modal-detalle').classList.remove('hidden');
+                document.getElementById('modal-detalle').classList.add('flex');
+            }
+        }
+
+        function cerrarModal(tipo) {
+            document.getElementById('modal-' + tipo).classList.add('hidden');
+            document.getElementById('modal-' + tipo).classList.remove('flex');
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if(event.target.classList.contains('bg-black')) {
+                document.querySelectorAll('.modal').forEach(m => {
+                    m.classList.add('hidden');
+                    m.classList.remove('flex');
+                });
+            }
+        }
+
+        // Funciones de carrito
+        function agregarAlCarrito(id) {
+            const prod = productos.find(p => p.id == id);
+            const existe = carrito.find(item => item.id == id);
+            
+            if(existe) {
+                existe.cantidad += 1;
+            } else {
+                carrito.push({...prod, cantidad: 1});
+            }
+            
+            actualizarContadorCarrito();
+            mostrarNotificacion('Agregado al carrito', 'success');
+        }
+
+        function eliminarDelCarrito(id) {
+            carrito = carrito.filter(item => item.id != id);
+            actualizarContadorCarrito();
+            actualizarVistaCarrito();
+        }
+
+        function actualizarContadorCarrito() {
+            const total = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            document.getElementById('contador-carrito').textContent = total;
+            
+            if(total > 0) {
+                document.getElementById('contador-carrito').classList.remove('hidden');
+            } else {
+                document.getElementById('contador-carrito').classList.add('hidden');
+            }
+        }
+
+        function actualizarVistaCarrito() {
+            const lista = document.getElementById('lista-carrito');
+            if(carrito.length === 0) {
+                lista.innerHTML = '<p class="text-textoSecundario text-center py-8">Tu carrito está vacío</p>';
+                document.getElementById('total-carrito').textContent = '$0.00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            carrito.forEach(item => {
+                total += item.precio * item.cantidad;
+                html += `
+                    <div class="flex gap-3 p-3 bg-oscuro/50 rounded-lg items-center">
+                        <img src="${item.imagen}" alt="${item.nombre}" class="w-16 h-16 object-contain rounded">
+                        <div class="flex-grow">
+                            <h4 class="font-medium text-sm">${item.nombre}</h4>
+                            <p class="text-textoSecundario text-xs">$${item.precio.toLocaleString('es-MX')} x ${item.cantidad}</p>
+                        </div>
+                        <button onclick="eliminarDelCarrito(${item.id})" class="text-acento hover:text-acento/80">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            lista.innerHTML = html;
+            document.getElementById('total-carrito').textContent = '$' + total.toLocaleString('es-MX');
+        }
+
+        // Funciones de favoritos
+        function alternarFavorito(id, elemento = null) {
+            const index = favoritos.findIndex(f => f.id == id);
+            
+            if(index > -1) {
+                favoritos.splice(index, 1);
+                if(elemento) {
+                    elemento.innerHTML = '<i class="fa fa-heart-o"></i>';
+                    elemento.classList.remove('bg-acento', 'text-white');
+                    elemento.classList.add('bg-medio/80', 'text-white');
+                }
+                mostrarNotificacion('Eliminado de favoritos', 'info');
+            } else {
+                const prod = productos.find(p => p.id == id);
+                favoritos.push(prod);
+                if(elemento) {
+                    elemento.innerHTML = '<i class="fa fa-heart"></i>';
+                    elemento.classList.remove('bg-medio/80', 'text-white');
+                    elemento.classList.add('bg-acento', 'text-white');
+                }
+                mostrarNotificacion('Agregado a favoritos', 'success');
+            }
+            
+            actualizarContadorFavoritos();
+        }
+
+        function actualizarContadorFavoritos() {
+            const contador = document.getElementById('contador-favoritos');
+            const total = favoritos.length;
+            contador.textContent = total;
+            
+            if(total > 0) {
+                contador.classList.remove('hidden');
+            } else {
+                contador.classList.add('hidden');
+            }
+        }
+
+        function actualizarVistaFavoritos() {
+            const lista = document.getElementById('lista-favoritos');
+            if(favoritos.length === 0) {
+                lista.innerHTML = '<p class="text-textoSecundario text-center py-8">No tienes productos guardados</p>';
+                return;
+            }
+
+            let html = '';
+            favoritos.forEach(item => {
+                html += `
+                    <div class="flex gap-3 p-3 bg-oscuro/50 rounded-lg items-center">
+                        <img src="${item.imagen}" alt="${item.nombre}" class="w-16 h-16 object-contain rounded">
+                        <div class="flex-grow">
+                            <h4 class="font-medium text-sm">${item.nombre}</h4>
+                            <p class="text-primario font-bold">$${item.precio.toLocaleString('es-MX')}</p>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button onclick="agregarAlCarrito(${item.id})" class="text-primario hover:text-secundario text-lg">
+                                <i class="fa fa-shopping-cart"></i>
+                            </button>
+                            <button onclick="alternarFavorito(${item.id})" class="text-acento hover:text-acento/80 text-lg">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            lista.innerHTML = html;
+        }
+
+        // Funciones de filtrado y búsqueda
+        function filtrarPorCategoria(categoria) {
+            const tarjetas = document.querySelectorAll('.grupo-producto');
+            
+            tarjetas.forEach(tarjeta => {
+                if(categoria === 'todos' || tarjeta.dataset.categoria === categoria) {
+                    tarjeta.style.display = 'block';
+                } else {
+                    tarjeta.style.display = 'none';
+                }
+            });
+        }
+
+        function filtrarProductos() {
+            const termino = document.getElementById('buscador').value.trim().toLowerCase();
+            const resultados = document.getElementById('resultadosBusqueda');
+            
+            if(termino === '') {
+                resultados.classList.add('hidden');
+                restaurarProductos();
+                return;
+            }
+
+            const filtrados = productos.filter(p => 
+                p.nombre.toLowerCase().includes(termino) || 
+                p.categoria.toLowerCase().includes(termino)
+            );
+
+            if(filtrados.length > 0) {
+                let html = '';
+                filtrados.forEach(p => {
+                    html += `
+                        <a href="#" onclick="abrirDetalle(${p.id}); return false;" class="block p-3 hover:bg-primario/20 transition-colors border-b border-claro/30">
+                            <div class="flex gap-3 items-center">
+                                <img src="${p.imagen}" alt="${p.nombre}" class="w-10 h-10 object-contain">
+                                <div>
+                                    <h4 class="text-sm font-medium">${p.nombre}</h4>
+                                    <p class="text-xs text-textoSecundario">$${p.precio.toLocaleString('es-MX')}</p>
+                                </div>
+                            </div>
+                        </a>
+                    `;
+                });
+                resultados.innerHTML = html;
+            } else {
+                resultados.innerHTML = '<p class="p-3 text-textoSecundario text-sm text-center">Sin resultados</p>';
+            }
+
+            resultados.classList.remove('hidden');
+
+            // Ocultar tarjetas que no coincidan
+            const tarjetas = document.querySelectorAll('.grupo-producto');
+            tarjetas.forEach(t => {
+                const nombre = t.dataset.nombre;
+                if(nombre.includes(termino)) {
+                    t.style.display = 'block';
+                } else {
+                    t.style.display = 'none';
+                }
+            });
+        }
+
+        function restaurarProductos() {
+            document.querySelectorAll('.grupo-producto').forEach(t => t.style.display = 'block');
+        }
+
+        // Cargar eventos dinámicos
+        function cargarEventosProductos() {
+            // Botones agregar carrito
+            document.querySelectorAll('.agregar-carrito').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    agregarAlCarrito(this.dataset.id);
+                });
+            });
+
+            // Botones favoritos
+            document.querySelectorAll('.favorito-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    alternarFavorito(this.dataset.id, this);
+                });
+            });
+
+            // Enlaces detalle producto
+            document.querySelectorAll('.producto-detalle').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    abrirDetalle(this.dataset.id);
+                });
+            });
+
+            // Botones dentro del modal detalle
+            document.getElementById('btn-agregar-detalle').addEventListener('click', function() {
+                agregarAlCarrito(this.dataset.id);
+                cerrarModal('detalle');
+            });
+
+            document.getElementById('btn-favorito-detalle').addEventListener('click', function() {
+                alternarFavorito(this.dataset.id, this);
+            });
+        }
+
+        // Notificaciones
+        function mostrarNotificacion(mensaje, tipo = 'info') {
+            const notif = document.createElement('div');
+            notif.className = `fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-lg shadow-lg text-white transition-all duration-500 transform translate-y-0 opacity-100`;
+            
+            if(tipo === 'success') notif.classList.add('bg-green-600');
+            if(tipo === 'info') notif.classList.add('bg-blue-600');
+            if(tipo === 'error') notif.classList.add('bg-red-600');
+            
+            notif.textContent = mensaje;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => notif.remove(), 500);
+            }, 3000);
+        }
+
+        // Funciones de formularios
+        function enviarCotizacion() {
+            mostrarNotificacion('Solicitud enviada correctamente. Te contactaremos pronto.', 'success');
+            document.getElementById('formulario-cotizacion').reset();
+            return false;
+        }
+
+        function enviarFormulario() {
+            mostrarNotificacion('Mensaje enviado. Gracias por contactarnos.', 'success');
+            document.getElementById('formulario-contacto').reset();
+            return false;
+        }
+    </script>
+</body>
+</html>
